@@ -1,0 +1,56 @@
+{
+  "status": "SOLVED",
+  "headline": "Anonymity is unnecessary for the credit fairness impossibility. For every T >= 5, one of two fixed unilateral deviations gains at least floor(2T/9)/2 and simultaneously earns at least 9/8 of the truthful payoff.",
+  "source": "https://doi.org/10.24963/ijcai.2026/51",
+  "scope": "Question immediately before Theorem 2, section 4.2, page 449, about cumulative strategyproofness.",
+  "theorems": [
+    "Credit.saturation",
+    "Credit.update",
+    "Credit.Five.individual",
+    "Credit.Five.both",
+    "Credit.Five.unavoidable",
+    "Credit.Five.impossible",
+    "Credit.Block.paired",
+    "Credit.Block.honest",
+    "Credit.Block.worth",
+    "Credit.Block.menu",
+    "Credit.Block.linear_gain",
+    "Credit.Block.impossible"
+  ],
+  "lean_files": [
+    "lean/Model.lean",
+    "lean/Five.lean",
+    "lean/Forcing.lean",
+    "lean/Impossibility.lean",
+    "lean/Block.lean",
+    "lean/Dynamics.lean",
+    "lean/Horizon.lean"
+  ],
+  "verify_cmd": "lake env python3 -B verification/replay.py",
+  "exact_cmd": "python3 -B verification/exact.py && python3 -B verification/horizon.py",
+  "proof": "paper/credit.pdf",
+  "audit": "AUDIT.md",
+  "formal_verification": {
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "modules": 7,
+    "axiom_reports": 37,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exit_code": 0
+  },
+  "exact": {
+    "variables": 9,
+    "universal_inequalities": 14,
+    "background": "SAT",
+    "both_below_half": "UNSAT",
+    "literal_witnesses": 5,
+    "symbolic_block_inequalities": 40,
+    "horizon_residue_classes": 9,
+    "history_quartets": 280
+  },
+  "review": "Independent statement and quantifier check, seven-module cold replay and exact checks passed. No external peer review or priority claim."
+}

@@ -1,0 +1,33 @@
+{
+  "balanced": {
+    "5": [
+      "1/2",
+      "1/2"
+    ],
+    "9": [
+      "1",
+      "1"
+    ],
+    "18": [
+      "2",
+      "2"
+    ],
+    "49": [
+      "5",
+      "5"
+    ]
+  },
+  "history_quartets": 280,
+  "residue_classes": 9,
+  "symbolic": {
+    "common_end": 1,
+    "common_split": 6,
+    "gain": 4,
+    "idle": 4,
+    "lie_final": 3,
+    "lie_start": 6,
+    "truth_final": 4,
+    "truth_repay": 6,
+    "truth_start": 6
+  }
+}

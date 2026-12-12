@@ -1,0 +1,30 @@
+{
+  "linear_real_arithmetic": {
+    "background": "SAT",
+    "both_below_half": "UNSAT",
+    "universal_inequalities": 14,
+    "variables": 9
+  },
+  "literal_witnesses": {
+    "1": [
+      "0",
+      "1"
+    ],
+    "19/11": [
+      "8/11",
+      "3/11"
+    ],
+    "2": [
+      "1",
+      "0"
+    ],
+    "3/2": [
+      "1/2",
+      "1/2"
+    ],
+    "7/6": [
+      "1/6",
+      "5/6"
+    ]
+  }
+}

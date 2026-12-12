@@ -1,0 +1,19 @@
+{
+  "title": "Credit Fairness Without Anonymity: A Linear Lower Bound on Manipulation Gains",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "version": "1.0.0",
+  "status": "preprint",
+  "license": "MIT",
+  "pdf": "paper/credit.pdf",
+  "tex": "paper/credit.tex",
+  "abstract": "We answer the anonymity question in IJCAI 2026 Section 4.2 negatively: every online Pareto-efficient credit-fair rule for three agents has a beneficial unilateral deviation even without anonymity. For every horizon T≥5, one of two predetermined tests gains at least floor(2T/9)/2 and achieves at least 9/8 of truthful utility.",
+  "verification": "Seven Lean 4.33.1 modules with 37 standard-only axiom probes, exact real arithmetic checks, and independent cold replay.",
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication."
+}

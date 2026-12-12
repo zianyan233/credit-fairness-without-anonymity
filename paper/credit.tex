@@ -1,0 +1,374 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=23.5mm,bottom=25mm,headheight=14pt,headsep=10pt]{geometry}
+\usepackage{amsmath,unicode-math,lmodern,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Credit fairness without anonymity: a linear lower bound on manipulation gains},
+pdfauthor={Yuanhongde Wang},pdfsubject={Online fair division and incentives}}
+\definecolor{ink}{HTML}{143853}
+\definecolor{faint}{HTML}{536976}
+\newcommand{\head}[1]{\par\bigskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\key}[1]{\textbf{\color{ink}#1}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\de}{\Delta}
+\newcommand{\proofend}{\hfill\rule{5pt}{5pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{myheadings}
+\markright{\normalfont\footnotesize\color{faint}Yuanhongde Wang\hfill Credit fairness without anonymity\quad}
+\raggedbottom
+\begin{document}
+\fontsize{11.3pt}{14.4pt}\selectfont
+\thispagestyle{plain}
+{\small\color{faint}PREPRINT\hfill 12 December 2026}\par
+\vspace{3pt}
+{\color{ink}\fontsize{19pt}{22pt}\selectfont\bfseries Credit fairness without anonymity:\\[3pt]
+a linear lower bound on manipulation gains\par}
+\medskip
+{\large Yuanhongde Wang}\hfill
+{\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\medskip
+
+\key{Abstract.}
+Zahedi and Freeman ask whether their impossibility for anonymous online resource
+allocation survives when a mechanism can favor agents by name. It does. For three
+agents with unit endowments, we specify one unilateral deviation for each
+of two fixed five-round demand profiles. Under any credit-fair, Pareto-efficient online
+rule, the two utility gains sum to exactly one. At every horizon $T\ge5$, one of two fixed deviations earns at least
+$\tfrac12\lfloor 2T/9\rfloor$ extra units, increasing true utility by at least an eighth. The argument pairs the published example with a second continuation:
+their misreports have the same prefix in the original agent names. The proof is
+formalized in Lean, and an independent exact linear-arithmetic check covers
+all real allocations on these histories.
+
+\head{1\quad What the two deviations test}
+Suppose agents contribute to a pool every round. An agent whose current demand
+is low can lend units to others. Credit fairness gives the lender priority when
+claiming units back. The question is whether one can enforce this priority and
+avoid waste without giving anyone an incentive to misstate demand.
+
+Zahedi and Freeman \cite[\S4.2, Theorem 2]{zf} answered negatively for
+anonymous rules and explicitly asked whether anonymity is necessary. Their
+example uses symmetry to split three units equally between two agents. A rule
+that depends on identities need not make this split. Rather than single out one
+deviator and attempt to force a tie, we account for the gains of \emph{both}
+possible deviators against the \emph{same} rule.
+
+\key{Theorem 1.}
+\emph{For the two pairs of histories in Table~\ref{tab:inputs}, let $g_p$ be the
+change in agent $p$'s cumulative true utility from making the specified initial
+under-report. Every online, Pareto-efficient, credit-fair mechanism on these three unit endowments satisfies}
+\[
+                  \boxed{\quad g_0+g_2=1.\quad}
+\]
+\emph{In particular, no such mechanism is strategyproof, even with only three
+agents of equal endowments, integer demands at most three in the witnesses,
+and a publicly known horizon of five.}
+
+The profiles and deviations do not depend on the mechanism. The split of the
+total gain between the two profiles can depend on it. This is the cumulative incentive
+condition of \cite[Definition 3]{zf}, not the one-round condition of
+\cite[Definition 4]{zf}. The proof does not assume a sharing-incentive theorem,
+a particular credit algorithm, or causality of credit certificates.
+
+\key{Why the horizon matters.}
+The five-round example does not on its own rule out a vanishing loss per
+round. Restarting it repeatedly would leave credit balances from earlier
+copies. Instead, Theorem~3 stretches the four phases of one instance and
+tracks the terminal balances. Neither the population, the endowments, nor
+the demand alphabet grows with the horizon.
+
+\newpage
+\head{2\quad Model and a full-demand identity}
+We restate the relevant conditions of \cite[\S\S3--4]{zf}. At each round,
+agent $i$ contributes $e_i>0$ to supply $E=\sum_i e_i$. An online rule knows
+reports only through the current round: identical named report prefixes
+produce identical allocations at that round. For reported demands $r_i$,
+the allocations $a_i$ are nonnegative reals satisfying $\sum_i a_i\le E$.
+This includes fractional allocations interpreted as expected units. The
+reported utility is $u'_i=\min(r_i,a_i)$. For actual demand $d_i$, the
+utility is instead $\min(d_i,a_i)$.
+
+Write $M_t(r)$ for the allocation vector on a report history $r$ at time $t$.
+Define the cumulative payoff through horizon $T$ by
+\[
+  U_i(d;r)=\sum_{t=1}^T \min\{d_{i,t},M_t(r)_i\}.
+\]
+Strategyproofness implies $U_i(d;d)\ge U_i(d;r)$ whenever $d$ and $r$
+differ only on $i$'s reports. It suffices to test this inequality at one
+horizon and with the other agents reporting truthfully.
+
+\key{Pareto efficiency (PE).}
+If some $a_i<r_i$, then $\sum_j u'_j=E$.
+
+\key{Credit fairness.}
+Credit $c_i$ at the start of the first round is zero. Write $\de c_i$ for
+the change from the current round's start to the next. For each report
+history there must be balances satisfying these conditions in every round:
+\begin{align*}
+\text{(CF1)}\qquad&
+ \min(0,e_i-u'_i)\le\de c_i\le\max(0,e_i-u'_i),\\
+\text{(CF2)}\qquad&
+ \sum_{j\ne i}u'_j>\sum_{j\ne i}e_j
+ \quad\Longrightarrow\quad\de c_i\ge\sum_{j\ne i}(u'_j-e_j),\\
+\text{(CF3)}\qquad& \sum_i\de c_i\le0,\\
+\text{(CF4)}\qquad& a_i\ge\min\{r_i,e_i+\min(0,c_i)\},\\
+\text{(CF5)}\qquad&
+ \big(\exists j:\ a_j>\max(0,e_j+c_j)\big)
+ \ \Longrightarrow\ \forall i:\ a_i\ge\min\{r_i,e_i+c_i\}.
+\end{align*}
+We allow a separate certificate of balances for every complete history.
+All uses of CF4 and CF5 concern \emph{start-of-round} balances.
+
+\key{Lemma 2 (full demand; cf.\ \cite[Lemma 1]{zf}).}
+\emph{If $\sum_i r_i\ge E$, then $\sum_i a_i=E$, $a_i\le r_i$ and
+$\de c_i=e_i-a_i$ for every $i$.}
+
+\emph{Proof.}
+If every demand is met, the claim about allocations follows from capacity.
+Otherwise PE and $u'_i\le a_i$ force all inequalities
+$E=\sum_i u'_i\le\sum_i a_i\le E$ to be equalities. In either case $u'_i=a_i$.
+If $a_i<e_i$, the remaining agents receive more than their combined
+endowments, so CF2 gives $\de c_i\ge e_i-a_i$. If $a_i\ge e_i$, CF1 gives
+the same bound. The lower bounds sum to zero, so CF3 forces equality throughout.
+\proofend
+
+Two consequences will be used repeatedly. If total reported demand equals
+supply, each agent receives precisely the reported demand. Moreover, if all
+reports are at most true demands, then all allocated quantities in a
+full-demand round coincide with both the reported and the true utilities.
+
+\newpage
+\head{3\quad Proof of Theorem 1}
+Use fixed names $0,1,2$ and endowments $(1,1,1)$. For $p\in\{0,2\}$ put
+$q=2-p$. In role order $(p,1,q)$ write $d^p$ for the true profile and
+$r^p$ for the report profile in which only $p$'s first report changes.
+The $p=0$ pair is the example in \cite[pp.\ 449--450]{zf}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccccc}
+\hline
+Round & 1 & 2 & 3 & 4 & 5\\
+\hline
+$d^p$ & $(1,3,0)$ & $(2,0,2)$ & $(0,1,2)$ & $(0,1,2)$ & $(3,2,0)$\\
+$r^p$ & $(0,3,0)$ & $(2,0,2)$ & $(0,1,2)$ & $(0,1,2)$ & $(3,2,0)$\\
+\hline
+\end{tabular}
+\caption{Two fixed tests, one for each choice of $p$. All triples are
+in role order. In physical name order the final triples for $r^0$ and
+$r^2$ are $(3,2,0)$ and $(0,2,3)$, respectively.}
+\label{tab:inputs}
+\end{table}
+
+Every round has total demand at least three. Lemma 2 therefore gives the
+allocation caps, full supply and the credit update $1-a_i$ throughout.
+In particular, in rounds 3 and 4 the allocation equals $(0,1,2)$.
+
+\key{Truth.}
+In round 1, CF4 and the demand cap give $p$ one unit, while $q$ gets zero.
+Thus the allocation is $(1,2,0)$ and the next credits are $(0,-1,1)$.
+In round 2, CF4 gives $p$ at least one. If $p$ got more, CF5 would give
+$q$ at least two, exceeding capacity. The allocation is therefore $(1,0,2)$.
+At the start of round 5 the credits are $(2,0,-2)$. Agent 1 must receive at
+least one by CF4. More than one would require at least three for $p$ by
+CF5, again infeasible. Since $q$ gets zero, the allocation is $(2,1,0)$.
+Thus $U_p(d^p;d^p)=4$.
+
+\key{Under-report.}
+Round 1 gives $(0,3,0)$. Denote the round-2 allocation by $(x_p,0,3-x_p)$,
+where the caps imply $1\le x_p\le2$. At the start of round 5, summing the
+first four updates gives credits $(4-x_p,-1,x_p-3)$. If agent 1 receives
+anything positive, CF5 forces $p$ to receive at least $\min(3,5-x_p)=3$,
+which is impossible alongside a positive allocation to agent 1.
+Thus $p$ gets all three. Evaluating at \emph{true} demands, including the
+zero allocation on the initial under-report, gives
+\[
+           U_p(d^p;r^p)=x_p+3,\qquad g_p=x_p-1.
+\]
+
+For clarity, the credit vectors just used can also be read directly from the
+following ledger. Its entries are balances before the indicated round.
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+History & Round 2 & Round 3 & Round 5\\
+\hline
+$d^p$ & $(0,-1,1)$ & $(0,0,0)$ & $(2,0,-2)$\\
+$r^p$ & $(1,-2,1)$ & $(2-x_p,-1,x_p-1)$ & $(4-x_p,-1,x_p-3)$\\
+\hline
+\end{tabular}
+\end{center}
+
+\key{One prefix, two continuations.}
+In actual name order, both $r^0$ and $r^2$ start with $(0,3,0),(2,0,2)$.
+Their second-round allocations must therefore be identical, not merely
+permutations of one another. Consequently $x_0+x_2=3$, and $g_0+g_2=1$.
+One of these two fixed deviations gains at least $1/2$, violating
+strategyproofness. \proofend
+
+\newpage
+\head{4\quad Linear gains with fixed resources}
+The same two names can be used at every horizon, without scaling the
+supply or the demands. The key is to control the final block even when its
+initial credit is too small to guarantee all three units in every round.
+
+\key{Theorem 3.}
+\emph{Fix any $T\ge5$. For three agents with unit endowments, let}
+\[
+             k=\lfloor 2T/9\rfloor,\qquad H=T-3k .
+\]
+\emph{There are two fixed true demand profiles and corresponding unilateral
+under-reports, all with entries in $\{0,1,2,3\}$, such that for every online,
+credit-fair, Pareto-efficient rule one of the two pairs satisfies}
+\[
+ U_p(d^p;d^p)=4k,\qquad
+ U_p(d^p;r^p)\ge \frac{9k}{2}.
+\]
+\emph{The same deviation therefore gains at least $k/2$ and achieves at
+least $9/8$ of its truthful payoff.}
+
+\emph{Proof.} Again fix $p\in\{0,2\}$, put $q=2-p$ and display triples
+in the order $(p,1,q)$. Each column below now denotes a whole block of
+consecutive identical reports:
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+Block & I & II & III & IV\\
+Length & $k$ & $k$ & $H$ & $k$\\
+\hline
+$d^p$ & $(1,3,0)$ & $(2,0,2)$ & $(0,1,2)$ & $(3,2,0)$\\
+$r^p$ & $(0,3,0)$ & $(2,0,2)$ & $(0,1,2)$ & $(3,2,0)$\\
+\hline
+\end{tabular}
+\end{center}
+Here $k\ge1$ and $2H\ge3k$, since $9k\le 2T$. Lemma 2 applies to
+every round, and no report exceeds true demand. Thus on either history
+the focal agent's payoff is $T$ minus its credit after the last round.
+
+\key{Truth.}
+Each round of block I gives $(1,2,0)$, keeping $p$ at zero credit. The
+block ends with credits $(0,-k,k)$. After $j<k$ rounds of block II the
+credits are $(0,-k+j,k-j)$: indeed, $p$ must get at least one, and giving
+more would force at least two for $q$ by CF5. Thus the allocation is
+$(1,0,2)$ and the asserted balances hold inductively. The credits return to
+zero. Block III fully meets all demands, leaving credits $(H,0,-H)$.
+
+After $j<k$ rounds of block IV, the credits of $p$ and agent 1 are
+$H-j$ and zero. To see the induction step, note $H-j\ge2$ because
+$2H\ge3k$ and all three indices are integers. CF4 gives agent 1 at least
+one; any more forces at least three for $p$ by CF5. Hence each round gives
+$(2,1,0)$ and preserves the claimed formula. The truthful payoff is $4k$.
+\newpage
+\head{5\quad Coupling the deviating histories}
+\key{The shared allocation.}
+On the deviating history, block I fully meets $(0,3,0)$ in every round.
+At its end both outer agents have credit $k$ and the middle agent has
+credit $-2k$. In block II, the allocation to the middle agent is zero,
+so its credit reaches $-k$. Let $u_p$ denote the credit of $p$ at the
+end of block II on history $r^p$.
+
+The two report histories $r^0,r^2$ agree in the original names throughout
+the first $2k$ rounds. In each round of block II the allocations to the
+two outer agents sum to three. By Lemma 2 their credit changes sum to
+$2-3=-1$. Online consistency lets us add the changes of agent 0 on $r^0$
+and agent 2 on $r^2$ even if the two credit certificates were chosen
+separately. Consequently
+\[
+                        u_0+u_2=2k-k=k.
+\]
+In particular, one test has $u_p\le k/2$. This identifies a member of the fixed
+two-test menu. No future input is selected in response to an allocation.
+
+\key{The final block.}
+The exact-demand block III takes $p$'s credit to $u_p+H$ and leaves agent
+1 at $-k$. Write $b_j,c_j$ for the credits of agent 1 and $p$, respectively,
+after $j$ rounds of block IV. Nonnegative allocations give
+$b_j\le-k+j$, so $1+b_j\le0$ whenever $j<k$.
+If agent 1 gets zero, $p$ gets three. If agent 1 gets a positive share,
+CF5 forces $p$ to get either at least three or at least $1+c_j$. In either
+case the next credit obeys
+\[
+             c_{j+1}\le\max\{0,c_j-2\}.
+\]
+This bound does not assume that $p$ stays a creditor. Iteration gives
+$c_k\le\max\{0,u_p+H-2k\}$. For the test with $u_p\le k/2$, the right
+side is at most $H-3k/2$, since $2H\ge3k$. Hence
+\[
+            U_p(d^p;r^p)=T-c_k\ \ge\ 3k+H-(H-3k/2)=9k/2 .
+\]
+This proves Theorem 3. \proofend
+
+\key{Interpretation.}
+The additive gain is at least $T/9-1/2$, so no such family of rules has
+sublinear worst-case cumulative gain from manipulation, even if each rule
+knows its horizon. Neither the constant nor the shortest possible horizon
+is asserted to be optimal. The result differs from mechanism-specific
+incentive bounds such as those of Fikioris, Agarwal and Tardos
+\cite[Theorems 3.2 and 3.6]{fat} for dynamic max-min fairness.
+That rule itself fails credit fairness \cite[Corollary 1]{zf}.
+\newpage
+\head{6\quad Scope and verification}
+The argument uses fractional allocations and the utility of the allocated
+quantity as in \cite[\S3]{zf}. It does not replace that utility with an
+expectation of a nonlinear function of a separate lottery. Nonnegative
+allocation of physical units matters, in particular when a zero demand
+forces zero allocation. Balances may be negative. An infinite-horizon online rule would induce a rule on the first
+$T$ rounds by arbitrary continuation; online consistency makes the choice
+of continuation immaterial.
+
+\key{Formal proof.}
+The accompanying Lean development starts from capacity, PE and the five
+credit axioms. Its model quantifies over arbitrary real-valued allocation
+rules on integer histories. The principal proof obligations are as follows:
+\begin{center}\normalsize
+\begin{tabular}{ll}
+\hline
+\texttt{Model.lean} & \texttt{saturation}, \texttt{update}: Lemma 2\\
+\texttt{Five.lean} & \texttt{single}, \texttt{common}, \texttt{generated}: the four inputs\\
+\texttt{Forcing.lean} & \texttt{truth\_prefix}, \texttt{truth\_last}, \texttt{report\_last}: forced shares\\
+\texttt{Impossibility.lean} & \texttt{individual}, \texttt{both}, \texttt{unavoidable}, \texttt{impossible}: Theorem 1\\
+\texttt{Block.lean} & fixed histories, shared prefixes, payoff telescoping\\
+\texttt{Dynamics.lean} & balance inductions, including \texttt{final\_lie}\\
+\texttt{Horizon.lean} & \texttt{paired}, \texttt{menu}, \texttt{linear\_gain}, \texttt{impossible}: Theorem 3\\
+\hline
+\end{tabular}
+\end{center}
+The proof has no numerical oracle. The replay script rebuilds each module
+with Lean 4.33.1 and checks the axiom dependencies of all 37 named lemmas
+and theorems against the standard set.
+
+\key{Independent exact check.}
+After Lemma 2, each round with excess demand in Table~\ref{tab:inputs} has two positive reports, hence
+one free allocation variable. Sharing variables for identical named prefixes
+leaves nine real variables across the four traces. The verification script
+forms the disjunctive linear inequalities of the credit conditions. It tests
+the negated payoff bounds by branching on disjunctions and applying
+Fourier--Motzkin elimination, preserving strict inequalities with integer
+coefficients. It finds a feasible background and no feasible assignment
+with both gains below $1/2$. Separately, five rational splits, including the
+two endpoints, are checked directly against every original condition.
+A second script applies the same exact method to the block induction steps
+with symbolic real balances. It also checks the nine residue classes for the
+floor calculation and 280 sets of four concrete traces. The sampled traces
+test consistency and are not the proof of the all-horizons statement.
+
+\begin{thebibliography}{2}
+\bibitem{zf}
+Seyed Majid Zahedi and Rupert Freeman.
+Credit fairness: Online fairness in shared resource pools.
+\emph{Proceedings of the Thirty-Fifth International Joint Conference on
+Artificial Intelligence}, pp.\ 446--453, 2026.
+\href{https://doi.org/10.24963/ijcai.2026/51}{doi:10.24963/ijcai.2026/51}.
+Expanded version:
+\href{https://arxiv.org/abs/2601.17944v2}{arXiv:2601.17944v2}.
+\bibitem{fat}
+Giannis Fikioris, Rachit Agarwal and \'Eva Tardos.
+Incentives in dominant resource fair allocation under dynamic demands.
+\href{https://arxiv.org/abs/2109.12401v2}{arXiv:2109.12401v2}, 2022.
+\end{thebibliography}
+\markright{\normalfont\footnotesize\color{faint}Yuanhongde Wang\hfill Credit fairness without anonymity\quad}
+\end{document}

@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-12",
+  "web": [
+    "\"Credit Fairness\" \"Pareto\" strategyproof shared resource pool anonymous mechanism 2026 resolved arxiv",
+    "\"credit fair\" \"anonymity\" \"strategyproof\" impossibility dynamic weighted resource pools 2026 fair allocation",
+    "site:arxiv.org \"Credit Fairness\" online shared resource allocation pools anonymity 2026 after:2026-01-01",
+    "\"Credit Fairness: Online Fairness in Shared Resource Pools\" 2026 follow-up impossibility open question shared resource endowments",
+    "\"credit fairness\" \"Pareto\" allocations 2026 system credit fairness cumulative credits shared endowments dynamic allocation December 2026",
+    "site:ijcai.org \"Credit Fairness: Online Fairness in Shared Resource Pools\" authors DOI",
+    "\"credit-fair\" \"without anonymity\" strategy-proof \"Freeman\" after:2026-07-01 allocation",
+    "\"credit fairness\" \"anonymity\" Zahedi \"impossibility\" 2026 without anonymity strengthened arXiv site:arxiv.org OR site:openreview.net OR site:ssrn.com OR site:zenodo.org",
+    "\"LENDRECOUP\" \"strategyproof\" manipulation theorem nonanonymous mechanism 2026 pool -site:ijcai.org -site:arxiv.org -site:alphaxiv.org",
+    "\"credit fairness\" \"resource pools\" \"arxiv\" subsequent dynamic repeated allocation Zahedi Freeman nonanonymous \"mechanism\" 2026 after:2026-09-01",
+    "\"Credit Fairness\" Rupert Freeman latest preprint December 2026 operations cooperative shared resource strategyproofness manipulative impossibility general mechanism anonymity",
+    "\"Credit fairness\" \"-anonymity\" strategy proof mechanism online utility Nov 2026 2601.17944 exact title -site:ijcai.org -site:arxiv.org",
+    "\"anonymity\" \"credit fairness\" \"remove\" online allocation Pareto efficiency strategyproofness removal github lean forum 2026",
+    "\"recoup\" dynamic allocation resource sharing credits strategyproofness impossibility \"Zahedi\" \"Freeman\" anonymity after:2026-08-01 site:acm.org OR site:proceedings.mlr.press OR site:arxiv.org OR site:openreview.net",
+    "\"Credit Fairness\" site:github.com \"strategyproof\" OR \"shared resource\" OR \"impossibility\"",
+    "\"Online Fairness in Shared Resource Pools\" citations \"Zahedi\" strategyproofness economics allocation arxiv preprint 2026 site:openalex.org OR site:scholar.google.com OR site:semanticscholar.org",
+    "\"LENDRECOUP\" \"impossibility\" online allocation strategyproofness beyond anonymity research 2026 -site:arxiv.org -site:ijcai.org -site:alphaxiv.org",
+    "\"credit fairness\" resource allocation Pareto preprint 2027 resource sharing ijcai open problems exact resource demand credits without anonymity 2026 -site:ijcai.org -site:arxiv.org",
+    "\"credit fairness\" \"anonymous mechanisms\" \"common prefix\" strategyproof manipulation resource Zahedi Freeman arxiv github",
+    "\"credit fairness\" resource allocations IJCAI 2026 \"without anonymity\" impossible nonanonymous 2601.17944",
+    "\"shared resource pools\" \"anonymity\" strategyproof repeated allocation Zahedi Freeman mechanism impossibility dynamic \"prefix\" after:2026-08-15",
+    "\"credit fairness\" \"strategyproofness\" \"non-anonymous\" allocations -site:ijcai.org -site:arxiv.org",
+    "\"credit fairness\" \"manipulation\" \"resource pools\" strategyproof dynamic shared resource allocations linear lower bound 9/8",
+    "site:arxiv.org \"credit fairness\" \"strategyproofness\" manipulation gain dynamic allocation Zahedi Freeman history T identity anonymity 2026",
+    "site:arxiv.org \"cumulative\" \"manipulation\" gain dynamic resource fair allocation single resource endowments Nash DMMF bounds 2025 2026",
+    "\"Credit Fairness\" Zahedi 2026 arXiv study additive \"incentive\" dynamic matching dynamic fair division \"Pareto\" \"anonymity\" after:2026-10-14",
+    "site:arxiv.org Fikioris Agarwal Tardos Incentives in Dominant Resource Fair Allocation under Dynamic Demands 1.5 incentive ratio bounded utility",
+    "site:usenix.org Karma resource allocation dynamic demands Vuppalapati strategyproofness 2023 theorem non anonymous",
+    "\"Dynamic proportional sharing\" game theoretic approach Freeman Zahedi 2018 dynamic max min fairness incentive compatible"
+  ],
+  "github_queries": [
+    {
+      "query": "\"Credit Fairness: Online Fairness in Shared Resource Pools\"",
+      "codeReturned": 28,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"anonymity\"",
+      "codeReturned": 14,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"IJCAI 2026\" \"credit fairness\"",
+      "codeReturned": 2,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"Freeman\" \"Zahedi\" \"credit fairness\"",
+      "codeReturned": 20,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"2601.17944\"",
+      "codeReturned": 39,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"LENDRECOUP\"",
+      "codeReturned": 23,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"ijcai.2026/51\"",
+      "codeReturned": 2,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fair\" \"strategyproof\"",
+      "codeReturned": 18,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"LendRecoup\" \"nonanonymous\"",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"impossibility\" \"anonymous\"",
+      "codeReturned": 7,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fair\" \"Pareto efficient\" \"nonanonymous\"",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"without anonymity\"",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"Freeman\" \"Zahedi\" \"anonymity\"",
+      "codeReturned": 22,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"CreditFairness\" \"strategyproof\"",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit-fair\" \"strategyproofness\" language:Lean",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"common prefix\"",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"shared resource pools\" \"without anonymity\"",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"non-anonymous\" \"mechanism\"",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"Zahedi\" \"gain\"",
+      "codeReturned": 14,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"2601.17944\" \"anonymous\" \"prefix\"",
+      "codeReturned": 3,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"strategyproofness\" \"remove anonymity\"",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"linear gain\"",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"9/8\" \"strategyproofness\"",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"sublinear\" \"Pareto\"",
+      "codeReturned": 4,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"LendRecoup\" language:Lean",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"impossibility\" created:>=2026-11-12",
+      "codeReturned": 0,
+      "repositoriesReturned": 0
+    }
+  ],
+  "issue_and_pr_queries": [
+    {
+      "query": "\"credit fairness\" \"Zahedi\"",
+      "returned": 0
+    },
+    {
+      "query": "\"credit fairness\" \"anonymity\" \"shared\"",
+      "returned": 1
+    },
+    {
+      "query": "\"LendRecoup\"",
+      "returned": 0
+    },
+    {
+      "query": "\"2601.17944\" \"credit fairness\"",
+      "returned": 1
+    },
+    {
+      "query": "\"Credit Fairness: Online Fairness\"",
+      "returned": 1
+    }
+  ]
+}
