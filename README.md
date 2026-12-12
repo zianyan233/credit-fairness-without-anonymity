@@ -1,5 +1,7 @@
 # Credit fairness without anonymity: a linear lower bound on manipulation gains
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25132526.svg)](https://doi.org/10.5281/zenodo.25132526)
+
 **Yuanhongde Wang** · [Preprint (PDF)](paper/credit.pdf) · [Source](paper/credit.tex) · [Lean conclusion](lean/Horizon.lean)
 
 Can identity-dependent rules evade the incompatibility of credit fairness, Pareto efficiency and strategyproofness? **No.** This answers the question immediately before Theorem 2 in [Zahedi and Freeman, IJCAI 2026, §4.2, p. 449](https://www.ijcai.org/proceedings/2026/0051.pdf#page=4). It concerns cumulative utility, not one-round incentives.
